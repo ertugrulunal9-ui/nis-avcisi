@@ -46,8 +46,8 @@ Kanıt standardı (6. bölüm): en az 1280×720, okunur metin, açıklayıcı do
 ## Section 2: Organization and Contact Information
 - **Are you applying:** individual user
 - **Your Full Legal Name:** [ADIN SOYADIN]
-- **Your Organization's Legal Name:** [ADIN SOYADIN] (Individual developer)
-- **Parent Company Name:** boş
+- **Your Organization's Legal Name** (Kuruluşunuzun Yasal Adı): `kendim` (Türkçe form "Bireysel olarak başvuruyorsanız 'kendim' yazın" diyor)
+- **Parent Company Name** (Ana Şirketin Adı): `kendim` ya da boş (isteğe bağlı)
 - **Your Organization's Primary Website:** `https://github.com/ertugrulunal9-ui/nis-avcisi`
 - **Country:** Other → Türkiye
 - **Street Address / City / State/Province / Postal Code:** [adresin]
@@ -144,3 +144,41 @@ Hazır: depo kökünde [PRIVACY.md](../PRIVACY.md) ve [TERMS.md](../TERMS.md). �
 ## Bilinmeyenler
 - YouTube'un ne kadar sürede yanıt verdiği ve tek kişilik, yerel bir aracı kabul edip etmediği belirsiz. Ek sayfası "If your use case is accepted" diyor, yani inceleme var.
 - "Primary Access URL" için GitHub deposunun yeterli sayılıp sayılmayacağı bilinmiyor.
+
+---
+
+## Takip 1 (2026-12-03): YouTube örnek rapor istedi
+**Durum: yanıt ve PDF 2026-12-03 ~23:30 TR kullanıcı tarafından gönderildi.**
+
+Gelen e-posta (YouTube API Quota, 2026-12-03 20:36 TR): ret değil, **eksik bilgi**. "Analiz edilen YouTube verisinin nasıl sunulduğunu gösteren örnek raporu" istiyorlar; süre **7 iş günü** (2026-12-14 Pazartesi'ye kadar). Forma eklenen iki kısmi, Türkçe, sentetik veri görüntüsü (4 ve 5) yetmemiş olabilir.
+
+Eklenecek dosya: `out\2026-11-18-2248\nis-avcisi-sample-report.pdf` (20 sayfa, A4 yatay).
+- Sayfa 1: İngilizce özet (kim okur, hangi uç ve ne kadar kota, hangi değer API alanı hangisi türetilmiş, etiketler, 30 gün silme).
+- Bölüm A: 2026-11-18 gerçek taramasının tam raporu (ham mod), güncel rapor koduyla yeniden yazıldı; API çağrısı yapılmadı.
+- Bölüm B: türetilmiş mod, sentetik veriyle (`node test/ornek-rapor.mjs`). Gerçek veride türetilmiş mod kabul gelmeden çalıştırılmadı.
+- Her başlık ve sütunun altında gri İngilizce çeviri, her sütunda kaynak etiketi (YouTube API field / Derived / Third-party estimate). Bunlar inceleme notu; aracın kendi çıktısı değil, PDF'te de öyle yazıyor.
+- PDF gerçek API verisi içerdiği için koşu klasörünün içinde: 2026-12-18'den sonraki ilk komutta koşuyla birlikte silinir. YouTube 12-18'den sonra yeniden isterse yeni bir ham tarama gerekir.
+- PDF'i üreten betik oturumun geçici klasöründeydi (marked + playwright-core, oyunfirsat `node_modules`'ünden); kalıcı değil.
+
+Nasıl gönderilir: aynı e-postayı **Yanıtla**, PDF'i ekle, aşağıdaki metni yapıştır, `[...]` yerlerini doldur. E-postanın altındaki hazır yanıt düğmelerine ("Thank you, I will do that." vb.) basma: ek olmadan hemen yanıt gönderir.
+
+```
+Hello,
+
+Thank you for reviewing my request. As requested, I have attached a sample report (PDF, 20 pages) that shows how YouTube data retrieved through the YouTube API Services is presented by my API client, Nis Avcisi (Google Cloud project number: [PROJECT NUMBER]).
+
+The PDF contains:
+
+1. Page 1: an overview of the API client: who reads the report (only me, on my own computer), which endpoints are used and how much quota, which values come directly from the API and which are derived, how derived metrics are labeled, and the 30-day deletion.
+2. Part A: a complete report made on 18 November 2026 from real YouTube Data API data. This is the mode the tool runs in today: API fields only, with no derived metrics, ranking or score.
+3. Part B: a complete report in derived-metrics mode, made with synthetic test data. I have not run this mode on real YouTube data, because the derived metrics amendment has not been accepted yet. It shows how every derived metric and revenue estimate is labeled as "calculated by this tool, not YouTube data" and "third-party RPM estimate, not YouTube data".
+
+The tool writes its reports in Turkish, so I added English translations of all headings, column names and notes, and a source tag on every column (YouTube API field, derived, or third-party estimate).
+
+The report is a local Markdown file that only I read. It is not published, shared, sold or shown to anyone else, and API data and reports are deleted automatically after 30 days. The source code is available at https://github.com/ertugrulunal9-ui/nis-avcisi.
+
+Please let me know if you need any other information.
+
+Best regards,
+[FULL NAME]
+```
